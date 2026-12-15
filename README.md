@@ -1,170 +1,51 @@
 # Brazilian Government Spending Transparency
 
-## Project overview
+**Transparência dos gastos públicos no Brasil**
 
-State and municipal public expenditure.
+Roberto Cunha · Data Science & Applied Research
 
-## Research or development question
+[English](#english) · [Português](#português) · [Portfolio / Portfólio](https://github.com/rhccarmo21)
+
+---
+
+## English
+
+> **Project status:** Documented scope · implementation and reproduction pending verification.
+
+### Research or development question
 
 How do spending profiles differ across governments?
 
-## Objectives and proposed methodology
+### Proposed analytical approach
 
 Harmonize fiscal classifications and compare per-capita and budget-share measures.
 
-## Data and evidence
+### Evidence and reproducibility
 
-Source versions, access conditions, variable definitions and provenance must be recorded before analytical claims are made.
+Before reporting findings, document the exact data sources, versions, definitions, access conditions and transformations. Confirm the actual repository contents, dependencies and execution commands against the selected revision; record validation results and limitations. This README does not certify implementation, execution or scientific results.
 
-## Repository structure
+### Authorship and reuse
 
-The local laboratory baseline reserves `data/`, `src/`, `notebooks/`, `scripts/`, `tests/`, `docs/` and `reports/`. Existing project-specific directories may coexist. Empty directories may not appear in Git.
-
-## Reproducibility and limitations
-
-Execution instructions, dependencies, data availability and validation results require confirmation against the selected code revision. No new results or verified execution are claimed by this documentation update.
-
-## Project status
-
-Documented project scope — implementation and reproducibility not independently verified in this editorial pass.
-
-## Licensing
-
-Consult the applicable repository license and third-party data terms; this README grants no additional rights.
+Documentation refined with AI assistance for Roberto Cunha's portfolio. Consult the applicable repository license and third-party terms; this document grants no additional rights. Earlier documentation is preserved in the Git history. Historical claims and commands have not been independently verified.
 
 ---
 
-## Historical project documentation
+## Português
 
-The following material reproduces the previously published README in its original language. It records historical project descriptions, methods, reported results and execution instructions, not a new validation. Where it conflicts with the current overview, the discrepancy remains open for project-level review. Historical claims, links, commands and dependencies have not been independently verified.
+> **Situação do projeto:** Escopo documentado · implementação e reprodução pendentes de verificação.
 
-# **BR Government Spending Transparency**  
-**Ferramenta de comparação de gastos públicos entre estados e municípios brasileiros**  
+### Pergunta de pesquisa ou desenvolvimento
 
----
+Como os perfis de despesa diferem entre estados e municípios?
 
-## 💰 **Visão Geral**  
-Plataforma open-source que permite:  
+### Abordagem analítica proposta
 
-✅ **Comparar despesas** por ente federativo (estados × municípios)  
-✅ **Analisar tendências** temporais (2013-2023)  
-✅ **Detectar anomalias** (gastos atípicos, superfaturamento)  
-✅ **Visualizar alocação** por função (saúde, educação, infraestrutura)  
-✅ **Benchmarking** entre regiões com características similares  
+Harmonizar classificações fiscais e comparar valores per capita e participações no orçamento.
 
-**Dados cobertos**:  
-- Execução orçamentária (LOA)  
-- Transferências constitucionais (FPM, FPE)  
-- Gastos com pessoal e licitações  
+### Evidências e reprodutibilidade
 
----
+Antes de apresentar resultados, documentar as fontes exatas, versões, definições, condições de acesso e transformações dos dados. Confirmar o conteúdo efetivo do repositório, as dependências e os comandos de execução na revisão selecionada; registrar resultados de validação e limitações. Este README não certifica implementação, execução ou resultados científicos.
 
-## 📊 **Fontes Oficiais**  
+### Autoria e reutilização
 
-| Dado | Fonte |  
-|------|-------|  
-| **Federal** | [SIGA Brasil](https://www12.senado.leg.br/orcamento/sigabrasil), [Portal da Transparência](https://portaltransparencia.gov.br/) |  
-| **Estadual** | [Tribunais de Contas Estaduais](https://www.atrcontas.org.br/) |  
-| **Municipal** | [Tribunal de Contas da União](https://portal.tcu.gov.br/), [Finbra](https://www.tesourotransparente.gov.br/) |  
-
----
-
-## 🛠️ **Tecnologias**  
-
-```mermaid
-graph TD
-    A[Extract<br>(Python+Scrapy)] --> B[Transform<br>(Pandas+Dask)]
-    B --> C[Load<br>(PostgreSQL)]
-    C --> D[Analyze<br>(Metabase+Python)]
-    D --> E[Visualize<br>(Dash+Leaflet)]
-```
-
-**Stack técnica**:  
-- **Backend**: Python (FastAPI), SQL (Window Functions)  
-- **Frontend**: SvelteKit, Plotly.js  
-- **Infra**: Docker, Terraform (AWS)  
-- **QA**: Great Expectations (validação de dados)  
-
----
-
-## 📂 **Estrutura do Código**  
-
-```
-br-gov-spending/
-├── collectors/              # Raspadores de dados
-│   ├── federal/
-│   └── state/
-├── etl/                     # Pipelines de dados
-│   ├── spending_cleaning.py
-│   └── inflation_adjustment.R
-├── app/                     # Aplicação web
-│   ├── api/                 # Endpoints REST
-│   └── frontend/            # Visualizações
-└── docs/
-    ├── methodology/         # Metodologia de análise
-    └── api.md               # Documentação da API
-```
-
----
-
-## 🚀 **Como Executar**  
-
-### **Opção 1: Docker (recomendado)**  
-```bash
-docker-compose up --build  # Inicia PostgreSQL + Metabase + API
-```
-
-### **Opção 2: Desenvolvimento**  
-```bash
-python -m pip install -r requirements.txt
-python etl/main_pipeline.py --year=2023
-streamlit run app/main.py
-```
-
----
-
-## 📈 **Exemplos de Análise**  
-
-1. **Gasto per capita em educação**  
-   ```sql
-   SELECT 
-       municipio,
-       (educacao/populacao) AS gasto_per_capita 
-   FROM spending 
-   WHERE ano = 2022 
-   ORDER BY 2 DESC;
-   ```
-
-2. **Comparativo regional**  
-   ![Dashboard Example](https://i.imgur.com/XYZ1234.png)  
-
----
-
-## 🤝 **Como Contribuir**  
-
-1. **Adicione novas fontes**:  
-   - [ ] Dados de emendas parlamentares  
-   - [ ] Licitações por município  
-
-2. **Melhore as visualizações**:  
-   - [ ] Mapas de calor por função de gasto  
-   - [ ] Gráficos de radar para comparação multidimensional  
-
-3. **Tradução**:  
-   - [ ] Versão em espanhol  
-
----
-
-## ⚖️ **Licença**  
-GPL-3.0 - **Uso livre, exigida atribuição e compartilhamento de derivados**  
-
----
-
-## ✉️ **Contato**  
-**Observatório de Gastos Públicos** - transparencia@opengov.org  
-
-🌐 **Acesso Online**: [https://gastos-publicos.org](https://gastos-publicos.org)  
-
----  
-
-**Dados abertos para um orçamento público mais transparente!** 🇧🇷📉
+Documentação aperfeiçoada com assistência de IA para o portfólio de Roberto Cunha. Consultar a licença aplicável ao repositório e os termos de terceiros; este documento não concede direitos adicionais. A documentação anterior permanece no histórico do Git. Alegações e comandos históricos não foram verificados de forma independente.
